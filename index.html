@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tribute — Breast Cancer Awareness 2025 & Beyond</title>
+  <meta name="description" content="A heartfelt tribute page for Breast Cancer Awareness — add dedications, share stories, find resources, and donate. Built with HTML, CSS (Flexbox) and JavaScript." />
+  <!-- Open Graph (helps when linking the repo / pages) -->
+  <meta property="og:title" content="Breast Cancer Tribute — 2025 & Beyond" />
+  <meta property="og:description" content="Share dedications and resources. A tribute for Breast Cancer Awareness." />
+  <meta property="og:type" content="website" />
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-grid">
+      <div class="brand">
+        <!-- Animated inline pink ribbon svg -->
+        <div class="ribbon" aria-hidden="true">
+          <svg viewBox="0 0 200 200" role="img" class="ribbon-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0" stop-color="#ff94c2"/>
+                <stop offset="1" stop-color="#ff2b8a"/>
+              </linearGradient>
+            </defs>
+            <path d="M100 10 C60 10 30 40 30 80 C30 110 60 130 100 170 C140 130 170 110 170 80 C170 40 140 10 100 10 Z" fill="url(#g1)" opacity="0.95"/>
+            <path d="M100 40 C85 25 75 25 60 40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.06"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Tribute — Breast Cancer Awareness</h1>
+          <p class="tagline">2025 & Beyond • Remember. Honor. Act.</p>
+        </div>
+      </div>
+
+      <nav class="top-actions" aria-label="Top actions">
+        <button id="theme-toggle" class="btn small" aria-pressed="false">Toggle Theme</button>
+        <a class="btn small accent" href="#donate">Donate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Left column: Add a dedication -->
+    <section class="left-col card" aria-labelledby="dedicate-title">
+      <h2 id="dedicate-title">Add a Dedication</h2>
+      <p class="muted">Share a memory or a message — public and saved locally. Your name will appear with the dedication.</p>
+
+      <form id="dedication-form" class="flex-col" aria-live="polite">
+        <label>
+          Your name
+          <input id="name" type="text" name="name" placeholder="e.g. Sara Johnson" maxlength="60" required>
+        </label>
+        <label>
+          Honoree (optional)
+          <input id="honoree" type="text" name="honoree" placeholder="e.g. In memory of Grandma" maxlength="60">
+        </label>
+        <label>
+          Message
+          <textarea id="message" name="message" placeholder="Write a short message (max 500 chars)" maxlength="500" rows="4" required></textarea>
+        </label>
+
+        <div class="form-row">
+          <button type="submit" class="btn primary">Share Tribute</button>
+          <button type="button" id="clear-local" class="btn">Clear Local Tributes</button>
+        </div>
+
+        <div class="small muted" id="form-feedback" role="status" aria-live="polite"></div>
+      </form>
+
+      <hr>
+
+      <div class="resources">
+        <h3>Resources & Help</h3>
+        <ul>
+          <li><a href="https://www.cancer.org/" target="_blank" rel="noopener">American Cancer Society</a></li>
+          <li><a href="https://www.breastcancer.org/" target="_blank" rel="noopener">BreastCancer.org</a></li>
+          <li><a href="https://www.nationalbreastcancer.org/" target="_blank" rel="noopener">National Breast Cancer Foundation</a></li>
+          <li><a href="#faq" class="inpage-link">FAQ & Support</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Right column: Tributes and spotlight -->
+    <section class="right-col">
+      <div class="hero card">
+        <div class="hero-content">
+          <h2>Honoring Courage</h2>
+          <p class="muted">Every tribute is a light. Add your memory, read stories, and share to amplify awareness.</p>
+          <div class="hero-actions">
+            <a class="btn accent" id="share-page" href="#" title="Share this tribute page">Share This Page</a>
+            <a class="btn" href="#add-my-tribute">Add a Tribute</a>
+          </div>
+        </div>
+        <div class="hero-image" aria-hidden="true">
+          <!-- subtle decorative gradient shape -->
+          <svg viewBox="0 0 400 200" class="hero-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+            <defs>
+              <linearGradient id="hg" x1="0" x2="1">
+                <stop offset="0" stop-color="#ffeef5"/>
+                <stop offset="1" stop-color="#ffd1ec"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="400" height="200" rx="12" fill="url(#hg)"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="tributes card" aria-live="polite" aria-label="Tributes">
+        <div class="tributes-header">
+          <h3>Tributes</h3>
+          <div class="tribute-tools">
+            <button id="export" class="btn">Export CSV</button>
+            <select id="sort" aria-label="Sort tributes">
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="honoree">Honoree (A–Z)</option>
+            </select>
+          </div>
+        </div>
+        <ul id="tribute-list" class="tribute-list" role="list"></ul>
+
+        <div id="empty-state" class="muted">No tributes yet — be the first to share.</div>
+      </div>
+
+      <section id="donate" class="donate card" aria-labelledby="donate-title">
+        <h3 id="donate-title">Support Research & Care</h3>
+        <p class="muted">Consider supporting trusted organizations that fund research and provide patient support.</p>
+        <div class="donate-actions">
+          <a class="btn primary" href="https://www.cancer.org/" target="_blank" rel="noopener">Donate to American Cancer Society</a>
+          <a class="btn" href="https://www.nationalbreastcancer.org/" target="_blank" rel="noopener">National Breast Cancer Foundation</a>
+        </div>
+        <p class="muted small">Note: external links open in a new tab. Please verify donation channels before giving.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p>&copy; <span id="year"></span> Tribute — Breast Cancer Awareness • Built with ♥</p>
+      </div>
+      <div class="footer-right">
+        <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <template id="tribute-template">
+    <li class="tribute-card" role="listitem">
+      <div class="tribute-meta">
+        <div class="name"></div>
+        <div class="honoree"></div>
+      </div>
+      <p class="message"></p>
+      <div class="card-actions">
+        <time class="stamp"></time>
+        <button class="btn tiny delete">Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

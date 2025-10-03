@@ -1,0 +1,23 @@
+# Tribute — Breast Cancer Awareness (2025 & Beyond)
+
+A modern, responsive tribute page built with HTML, CSS (Flexbox) and vanilla JavaScript.
+Visitors can add dedications (saved in their browser), export tributes to CSV, toggle theme, and follow donation links.
+
+## Files
+- `index.html` — markup + inline SVGs
+- `styles.css` — styling (Flexbox, responsive)
+- `script.js` — interaction and localStorage
+
+## Quick setup
+1. Create a new GitHub repository (public or private).
+2. Add `index.html`, `styles.css`, and `script.js` to the repo root.
+3. On GitHub, go to **Settings → Pages**, select the `main` branch and `/ (root)` folder, and save. The site will be published via GitHub Pages.
+4. (Optional) Edit the donate links to your preferred trusted organizations.
+
+## Accessibility & notes
+- Uses semantic elements, aria-live for live updates, reduced-motion respected.
+- All data stays in the visitor's browser (localStorage). Export allows storing data externally.
+- If you want server-side storage (persist tributes for everyone), wire the form to an API endpoint and adjust `script.js`.
+
+## License
+MIT — modify and use freely. Please include attribution if you reuse the design.
